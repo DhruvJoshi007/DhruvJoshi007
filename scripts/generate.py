@@ -320,13 +320,17 @@ def tech():
 
 
 # ---------------------------------------------------------------- live data art
+def days(n):
+    return f"{n} day{'' if n == 1 else 's'}"
+
+
 def stats(d):
     w, h = 495, 220
     fmt = lambda v: "—" if v is None else f"{v:,}"
     top = d["langs"][0][0] if d["langs"] else "—"
     rows = [("Public repositories", fmt(len(d["repos"]))), ("Stars earned", fmt(d["stars"])),
-            ("Current streak", "—" if d["streak"] is None else f'{d["streak"]} days'),
-            ("Longest streak", "—" if d["longest"] is None else f'{d["longest"]} days'),
+            ("Current streak", "—" if d["streak"] is None else days(d['streak'])),
+            ("Longest streak", "—" if d["longest"] is None else days(d['longest'])),
             ("Top language", top)]
     items = "".join(
         f'<g class="row" style="animation-delay:{0.3+i*0.15:.2f}s" transform="translate(28 {72+i*28})">'
